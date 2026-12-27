@@ -1,10 +1,10 @@
 import "dotenv/config";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 
-const sqlDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../sql");
+const sqlFile = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../sql/001_init.sql");
 
 function migrationUrl(): string {
   const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
@@ -18,12 +18,9 @@ const client = new pg.Client({ connectionString: migrationUrl() });
 await client.connect();
 
 try {
-  const files = (await readdir(sqlDir)).filter((file) => file.endsWith(".sql")).sort();
-  for (const file of files) {
-    const sql = await readFile(path.join(sqlDir, file), "utf8");
-    await client.query(sql);
-    console.log(`Applied ${file}`);
-  }
+  const sql = await readFile(sqlFile, "utf8");
+  await client.query(sql);
+  console.log("Applied sql/001_init.sql");
 } finally {
   await client.end();
 }

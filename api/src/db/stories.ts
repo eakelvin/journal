@@ -16,10 +16,23 @@ export type Category = {
   name: string;
 };
 
+const CATEGORIES: Category[] = [
+  { slug: "models", name: "Models & releases" },
+  { slug: "robotics", name: "Robotics & hardware" },
+  { slug: "chips", name: "Chips & infrastructure" },
+  { slug: "research", name: "Research" },
+  { slug: "products", name: "Products & tools" },
+  { slug: "business", name: "Business" },
+  { slug: "policy", name: "Policy & safety" },
+  { slug: "security", name: "Security & Hacking" },
+  { slug: "software", name: "Software & Dev" },
+  { slug: "tech", name: "Wider tech" },
+];
+
 type StoryRow = {
-  id: string;
+  id: number;
   title: string;
-  summary: string;
+  snippet: string | null;
   source: string;
   url: string;
   minutesAgo: number;
@@ -28,38 +41,34 @@ type StoryRow = {
 };
 
 export async function listCategories(): Promise<Category[]> {
-  const { rows } = await pool.query<Category>(
-    "SELECT slug, name FROM categories ORDER BY sort_order ASC, name ASC",
-  );
-  return rows;
+  return CATEGORIES;
 }
 
 export async function listStories(category?: string): Promise<Story[]> {
   const { rows } = await pool.query<StoryRow>(
     `SELECT
-       s.id,
-       s.title,
-       s.summary,
-       s.source,
-       s.url,
-       GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (now() - s.published_at)) / 60))::int AS "minutesAgo",
-       s.verified,
-       COALESCE(
-         array_agg(sc.category_slug ORDER BY c.sort_order) FILTER (WHERE sc.category_slug IS NOT NULL),
-         '{}'
-       ) AS categories
-     FROM stories s
-     LEFT JOIN story_categories sc ON sc.story_id = s.id
-     LEFT JOIN categories c ON c.slug = sc.category_slug
-     WHERE $1::text IS NULL
-        OR EXISTS (
-          SELECT 1
-          FROM story_categories x
-          WHERE x.story_id = s.id AND x.category_slug = $1
-        )
-     GROUP BY s.id
-     ORDER BY s.published_at DESC`,
+       id,
+       title,
+       snippet,
+       source,
+       url,
+       GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (now() - published_at)) / 60))::int AS "minutesAgo",
+       categories,
+       verified
+     FROM stories
+     WHERE $1::text IS NULL OR $1 = ANY(categories)
+     ORDER BY published_at DESC`,
     [category ?? null],
   );
-  return rows;
+
+  return rows.map((row) => ({
+    id: String(row.id),
+    title: row.title,
+    summary: row.snippet ?? "",
+    source: row.source,
+    url: row.url,
+    minutesAgo: row.minutesAgo,
+    categories: row.categories,
+    verified: row.verified,
+  }));
 }

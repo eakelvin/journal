@@ -6,7 +6,7 @@ CONTEXT
 - The job runs every 30 minutes on GitHub Actions. It must be a one-shot script (start, fetch, save, exit), not a server.
 
 WHAT THE JOB DOES
-1. Read a list of sources from `api/src/sources.ts`. Each source has: name, slug, feed URL, `official` (true for a company's own blog or a primary source), and optional `defaultCategories`.
+1. Read a list of sources from `api/src/utils/sources.ts`. Each source has: name, slug, feed URL, `official` (true for a company's own blog or a primary source), and optional `defaultCategories`.
 2. For each source, download the RSS/Atom feed with a 10-second timeout and parse it with `rss-parser`.
 3. For each item, extract: title, link, published date (fall back to now if missing), and a snippet. Strip HTML from the snippet and cut it to about 300 characters. Never store full article text.
 4. Clean each link before saving: remove tracking params (utm_*, fbclid, etc.), remove the fragment, and drop a trailing slash.
@@ -43,7 +43,7 @@ SOURCES (start with these, find each official feed URL, and test that it returns
 Do not invent feed URLs. If a source has no working feed, leave it out and list it in your final report.
 
 GITHUB ACTIONS
-Create `.github/workflows/fetch.yml`: runs on cron every 30 minutes and on manual dispatch, uses Node 20, runs `npm ci` and the fetch script inside `api/`, with `DATABASE_URL` from repository secrets.
+Create `.github/workflows/fetch.yml`: runs on cron every 2 hours and on manual dispatch, uses Node 20, runs `npm ci` and the fetch script inside `api/`, with `DATABASE_URL` from repository secrets.
 
 DELIVER
 - All code in TypeScript, strict mode.

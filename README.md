@@ -1,4 +1,4 @@
-# AI & tech news blog
+# Journal
 
 Two folders. The site reads stories and categories from the API. The API reads them from Neon Postgres.
 

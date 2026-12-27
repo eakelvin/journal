@@ -2,5 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-a { color: #1b4fd6; }
-a:hover { color: #123a9e; }
+html {
+  color-scheme: light;
+}
+
+body {
+  background: #f6f5f1;
+  color: #16181d;
+}
+
+a {
+  color: #1b4fd6;
+}
+
+a:hover {
+  color: #123a9e;
+}
