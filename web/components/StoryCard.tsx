@@ -13,7 +13,7 @@ export default function StoryCard({ story, categories }: { story: Story; categor
           <span className="rounded-full bg-live px-2.5 py-0.5 text-xs font-bold tracking-wide text-white">NEW</span>
         )}
         {story.verified && (
-          <span className="rounded-full border border-ok px-2.5 py-0.5 text-xs font-semibold text-ok">Verified</span>
+          <span className="rounded-full border border-ok px-2.5 py-0.5 text-xs font-extrabold tracking-wide text-ok">Verified</span>
         )}
         {tags.map((t) => (
           <span key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold text-soft">

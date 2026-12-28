@@ -4,7 +4,7 @@ const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: { ground: "#F6F5F1", ink: "#16181D", soft: "#3A3F4B", mute: "#555B68", line: "#E2DFD5", live: "#B8400A", ok: "#1E7A4C" },
+      colors: { ground: "#F6F5F1", ink: "#16181D", soft: "#3A3F4B", mute: "#555B68", line: "#E2DFD5", live: "#B8400A", ok: "#0F5C36" },
       fontFamily: { head: ["var(--font-head)", "sans-serif"], body: ["var(--font-body)", "sans-serif"] },
     },
   },
