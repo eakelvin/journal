@@ -1,4 +1,6 @@
 import Link from "next/link";
+import BackToTop from "@/components/BackToTop";
+import CategoryMenu from "@/components/CategoryMenu";
 import CategoryTabs from "@/components/CategoryTabs";
 import StoryCard from "@/components/StoryCard";
 import { getCategories } from "@/lib/categories";
@@ -20,9 +22,9 @@ export default async function Home({ searchParams }: { searchParams: { c?: strin
           <Link href="/" className="font-head text-[26px] font-bold !text-ink no-underline">
             {SITE_NAME}
           </Link>
-          <div className="flex items-center gap-2 text-sm text-soft">
+          <div className="flex items-center gap-2">
             <span className="inline-block h-2 w-2 rounded-full bg-live" aria-hidden="true" />
-            Live
+            <CategoryMenu active={category} categories={categories} />
           </div>
         </div>
       </header>
@@ -72,6 +74,7 @@ export default async function Home({ searchParams }: { searchParams: { c?: strin
           </div>
         </aside>
       </main>
+      <BackToTop />
     </div>
   );
 }
