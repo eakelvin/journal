@@ -8,7 +8,7 @@ const head = Space_Grotesk({ subsets: ["latin"], variable: "--font-head" });
 
 export const metadata: Metadata = {
   title: SITE_NAME,
-  description: "AI and tech news from the sources that matter, updated every 2 minutes.",
+  description: "AI and tech news from the sources that matter, updated every 2 hours.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
