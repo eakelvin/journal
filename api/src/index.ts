@@ -25,7 +25,7 @@ app.use("/api/categories", categoriesRouter);
 app.use("/api/stories", storiesRouter);
 
 app.use((_req, res) => {
-  res.status(404).json({ error: "Not found. Try /api/stories or /api/categories." });
+  res.status(404).json({ error: "api dey active. Try /api/stories or /api/categories." });
 });
 
 app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

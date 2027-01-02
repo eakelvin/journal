@@ -5,7 +5,7 @@ Two folders. The site reads stories and categories from the API. The API reads t
 - `web/` Next.js site. `getStories()` and `getCategories()` call the API.
 - `api/` Node + TypeScript server. `/api/stories` and `/api/categories` query Neon.
 
-Local development uses the Neon `dev` branch. The `production` branch is left unchanged.
+Local development and production both use the Neon `production` branch.
 
 ## Setup
 
@@ -13,7 +13,7 @@ Install [pnpm](https://pnpm.io/) and the [Neon CLI](https://neon.com/docs/cli/in
 
 ```bash
 cd api && pnpm install && cp .env.example .env
-npx neon@latest checkout dev
+npx neon@latest checkout production
 pnpm run db:migrate
 cd ../web && pnpm install && cp .env.example .env.local
 ```
